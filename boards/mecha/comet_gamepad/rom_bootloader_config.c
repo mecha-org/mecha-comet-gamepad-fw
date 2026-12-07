@@ -32,6 +32,12 @@
  */
 #define BCA_ENABLED_PERIPHERALS BIT(4)
 
+/*
+ * 2 s instead of the ROM default of 5 s. The ROM starts the firmware when no
+ * host has communicated with it by then, as after the reset that ends flashing.
+ */
+#define BCA_PERIPHERAL_DETECTION_TIMEOUT_MS 2000U
+
 #define BCA_USB_MANUFACTURER "Mecha Systems"
 #define BCA_USB_PRODUCT      "Comet Gamepad Bootloader"
 #define BCA_USB_SERIAL       "0"
@@ -126,7 +132,7 @@ static const struct bca rom_bca __used Z_GENERIC_SECTION(.mecha_rom_bca) = {
 	.reserved_04 = {[0 ... 11] = BCA_DEFAULT_U8},
 	.enabled_peripherals = BCA_ENABLED_PERIPHERALS,
 	.i2c_slave_address = BCA_DEFAULT_U8,
-	.peripheral_detection_timeout = BCA_DEFAULT_U16,
+	.peripheral_detection_timeout = BCA_PERIPHERAL_DETECTION_TIMEOUT_MS,
 	.usb_vid = BCA_USB_VID,
 	.usb_pid = BCA_USB_PID,
 	.usb_strings = &bca_usb_strings,
