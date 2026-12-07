@@ -8,8 +8,9 @@
  * Bootloader Configuration Area (BCA) for the MCX C boot ROM.
  *
  * The boot ROM reads this 64-byte block from flash offset 0x3C0 each time it
- * starts. It enables only USB in the ROM bootloader and sets the USB IDs and
- * strings that it reports. All other settings keep their ROM defaults.
+ * starts. It enables only USB in the ROM bootloader, shortens its peripheral
+ * detection timeout and sets the USB IDs and strings that it reports. All other
+ * settings keep their ROM defaults.
  *
  * Source: MCX C44X Sub-Family Reference Manual, Rev. 1, table 13-3 and
  * section 13.4.3.2.
@@ -43,8 +44,7 @@
 #define BCA_USB_SERIAL       "0"
 
 /* A field with all bits set keeps the ROM default. */
-#define BCA_DEFAULT_U8  0xFFU
-#define BCA_DEFAULT_U16 0xFFFFU
+#define BCA_DEFAULT_U8 0xFFU
 
 /* USB string descriptor with a UTF-16LE string and no terminating NUL. */
 #define BCA_USB_STRING(_name, _str)                                                                \
